@@ -1,1 +1,2 @@
-# comp-skills
+# comp-skills  
+Practice on your computer skills.
