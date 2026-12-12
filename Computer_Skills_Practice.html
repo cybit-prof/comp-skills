@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!--Created by Stan Pieklo and Claude AI Sonet 5.5 on 12/5/26; updated 12/12/26 to add home and return buttons-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Skills Practice</title>
+<meta name="claude:search" content="A practice quiz with over 100 multiple-choice computer skills questions covering hardware, operating systems, the internet, email, security, documents, spreadsheets, presentations, cloud tools, troubleshooting, AI, basic programming and virtualization. Choose one section, a random round of 50, or everything, with instant feedback, points and a streak. Resembles a flashcard-style quiz app.">
+<style>
+:root{--bg:#080f15;--fg:#e6eef2;--mut:#9bacb7;--card:#111d26;--bd:#273844;--ac:#2dd4bf;--acf:#08211e;--ok:#4ade80;--okb:#12301d;--no:#f87171;--nob:#3a1a18;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080f15;--fg:#e6eef2;--mut:#9bacb7;--card:#111d26;--bd:#273844;--ac:#2dd4bf;--acf:#08211e;--ok:#4ade80;--okb:#12301d;--no:#f87171;--nob:#3a1a18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080f15;--fg:#e6eef2;--mut:#9bacb7;--card:#111d26;--bd:#273844;--ac:#2dd4bf;--acf:#08211e;--ok:#4ade80;--okb:#12301d;--no:#f87171;--nob:#3a1a18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:28px 0 8px}
+.sub{color:var(--mut);margin:0 0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mode{background:var(--ac);color:var(--acf);border:0;border-radius:14px;padding:16px;text-align:left}
+.mode b{display:block;font-size:1.15rem}
+.mode span{opacity:.85;font-size:.92rem}
+.list{border:1px solid var(--bd);border-radius:12px;background:var(--card);overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;border-top:1px solid var(--bd);padding:13px 16px;text-align:left}
+.row:first-child{border-top:0}
+.row:hover{background:var(--bg)}
+.row span{color:var(--mut)}
+.top{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:.95rem}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 22px;overflow:hidden}
+.bar div{height:100%;background:var(--ac);transition:width .25s}
+.q{font-size:1.3rem;line-height:1.35;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.opt:not(:disabled):hover{border-color:var(--ac)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.fb{min-height:1.6em;margin:14px 0 8px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.act{background:var(--ac);color:var(--acf);border:0;border-radius:10px;padding:11px 20px;margin:0 10px 10px 0}
+.act.alt{background:none;color:var(--fg);border:1px solid var(--bd)}
+.tools{margin:10px 0 0}.mini{background:none;border:1px solid var(--bd);border-radius:8px;padding:5px 12px;font-size:.9rem;margin-right:8px}
+.big{font-size:3rem;font-weight:700;margin:8px 0;letter-spacing:-.02em}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.homebar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.homebar a,.homebar button{font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;background:transparent;color:var(--ac);border:1.5px solid var(--ac);border-radius:10px;padding:6px 14px;text-decoration:none;display:inline-block}
+.homebar [hidden]{display:none}
+.homebar a:hover,.homebar button:hover,.homebar a:focus-visible,.homebar button:focus-visible{background:var(--ac);color:var(--acf);outline:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div class="homebar"><a id="homeLink" href="https://cybit-prof.github.io">&larr; Home</a><button type="button" id="backBtn" hidden>&larr; Computer Skills</button></div><main id="app"></main></div>
+<script>
+const D=[
+['Hardware and Devices',[
+['Which type of storage has no moving parts and typically loads programs fastest?','Solid-state drive (SSD)','Hard disk drive (HDD)','DVD-ROM','Magnetic tape'],
+['Which component holds the data and programs currently in use so the processor can reach them quickly?','RAM','Power supply','Hard drive','Network adapter'],
+['A laptop becomes very hot and its fan is loud while it sits on a bed. What is the best first step?','Move it to a hard, flat surface so the vents are not blocked','Cover the vents to keep dust out','Turn the screen brightness to maximum','Plug in a second charger'],
+['Which cable can carry both high-definition video and audio from a computer to a TV?','HDMI','VGA','Ethernet','Serial'],
+['A phone lists “256 GB” in its specifications. What does that most likely describe?','Storage capacity','Processor speed','Battery life','Screen size'],
+['Which connection is generally the most reliable for a desktop used for long video meetings?','Wired Ethernet','Bluetooth tethering','Public Wi-Fi in a crowded café','NFC'],
+['What does a printer driver do?','Lets the operating system communicate with the printer','Supplies ink to the cartridges','Feeds paper through the printer','Cleans the print heads automatically'],
+['Which device typically directs traffic between your home devices and the internet, and often provides Wi-Fi?','Router','Monitor','Scanner','Webcam'],
+['Why should you use “Eject” or “Safely Remove Hardware” before unplugging a USB drive?','It makes sure files finish writing so data is not corrupted','It makes the drive faster','It erases the drive','It charges the drive'],
+['Which of the following is an input device?','Microphone','Speaker','Projector','Printer'],
+['What is the main job of a computer’s power supply?','Convert wall power into the voltages the components need','Store files permanently','Cool the processor','Connect the computer to Wi-Fi']]],
+['Operating Systems and File Management',[
+['Which best describes the role of an operating system?','Manages hardware resources and runs applications','Creates spreadsheets and documents','Blocks malicious websites','Provides internet service'],
+['You only remember part of a file’s name. What is the most efficient way to find it?','Use the search box in the file manager','Open every folder manually','Recreate the file from scratch','Restart the computer and check again'],
+['Which keyboard sequence copies a file and pastes it into another folder?','Ctrl+C, then Ctrl+V in the destination','Ctrl+X, then Ctrl+Z in the destination','Ctrl+P, then Ctrl+S in the destination','Ctrl+A, then Ctrl+N in the destination'],
+['What is the difference between Cut and Copy?','Cut moves the original once you paste; Copy leaves it in place','Cut makes a duplicate; Copy removes the original','There is no difference','Copy works only on text'],
+['Which file extension most likely indicates a compressed archive?','.zip','.txt','.png','.mp4'],
+['What does the file extension .pdf tell you?','It is a Portable Document Format document','It is a spreadsheet','It is a program','It contains only audio'],
+['You deleted a file from your internal drive by mistake. Where should you look first?','Recycle Bin or Trash','Clipboard','Start menu','Device Manager'],
+['Why is a consistent folder structure with clear file names helpful?','It makes files easier to find and share','It makes files take up less space','It prevents viruses','It speeds up the internet connection'],
+['You want to keep the original document unchanged while working on a new version. What should you use?','Save As','Undo','Close without saving','Print'],
+['What is the main purpose of operating system updates?','To fix bugs and close security holes','To change the look of icons','To add more RAM','To increase monitor resolution'],
+['Which key combination switches between open applications on Windows?','Alt+Tab','Ctrl+S','Ctrl+P','Shift+Delete'],
+['An application is frozen. What is the best way to close it without restarting the whole computer?','Use Task Manager (Windows) or Force Quit (Mac)','Unplug the computer','Reinstall the operating system','Disconnect from the internet']]],
+['Internet and Browsing',[
+['What does “https” at the start of a web address indicate?','Data between your browser and the site is encrypted','The site is guaranteed to be trustworthy','A government agency reviewed the site','The site loads faster'],
+['In https://www.example.com/shop, which part identifies the specific page within the site?','/shop','https','www','.com'],
+['How can you make a search engine return results containing an exact phrase?','Put the phrase in quotation marks','Add several exclamation marks','Type it in capital letters','Add the word “please”'],
+['What does a browser bookmark do?','Saves a shortcut so you can return to a page easily','Deletes your browsing history','Blocks advertisements','Downloads the page to your desktop'],
+['A web page is not showing the latest content. What should you try first?','Reload or refresh the page','Reinstall the browser','Buy a new router','Reinstall the operating system'],
+['What is a browser cookie?','A small file a website stores to remember information about your visit','A type of virus','A program that speeds up your connection','An add-on that blocks pop-ups'],
+['Which browsing mode prevents the browser from saving your history on that device?','Private or Incognito window','Safe Mode','Full-screen mode','Reader mode'],
+['How can you best judge whether an online article is reliable?','Check who wrote it, when, and whether reputable sources agree','See how many people shared it','Judge by how professional the design looks','Trust the first search result'],
+['What is a browser extension?','A small add-on that gives the browser extra features','A cable that extends Wi-Fi range','A longer version of a web address','A file type for downloads'],
+['Your browser shows “Your connection is not private” on a site where you were about to enter a password. What should you do?','Leave the site and not enter your credentials','Click “Proceed anyway”','Enter the password quickly','Turn off your antivirus'],
+['What is a URL?','The web address of a page or resource','The speed of an internet connection','A type of web browser','A password for a website']]],
+['Email and Communication',[
+['When is it appropriate to use “Reply All”?','Only when everyone on the thread needs to see your response','Always, to be safe','Whenever you disagree with someone','Never'],
+['What does the Bcc field do?','Sends a copy to recipients whose addresses are hidden from the others','Marks the message as urgent','Sends a read receipt','Encrypts the message'],
+['An email with a 60 MB attachment keeps bouncing back. What is the best approach?','Upload it to cloud storage and share a link','Send it repeatedly','Rename the file extension to .txt','Convert it to a larger format'],
+['Which subject line best supports a professional email?','“Question about invoice #4821, due Friday”','“Hi”','“URGENT!!!”','“(no subject)”'],
+['Others hear background noise from your room during a video meeting. What should you do?','Mute your microphone when you are not speaking','Turn off your camera','Leave and rejoin the meeting','Increase your speaker volume'],
+['Which approach helps manage a busy inbox over time?','Create folders or labels and filter rules for recurring messages','Mark every message as unread','Delete all attachments','Turn off notifications and never check email'],
+['A calendar invitation conflicts with another meeting. What is the best action?','Reply to the organizer to decline or propose a new time','Accept both without saying anything','Delete the invitation without replying','Wait until the meeting starts'],
+['What is a good practice before sending an email with an attachment?','Confirm the correct file is attached and the recipients are right','Attach the file after you send the message','Remove all recipients','Write the message in all capital letters'],
+['You sent an email containing private information to the wrong person. What should you do?','Tell your supervisor or IT promptly and follow the recall or incident process','Hope the recipient ignores it','Send the same message to everyone else','Delete your own copy and say nothing']]],
+['Security and Privacy',[
+['Which of these is the strongest password?','violet-ladder-comet-pencil-92','P@ssw0rd!','Jordan1985','qwerty123'],
+['Why should you use a different password for each account?','A breach at one site will not expose your other accounts','It is easier to remember','Websites require it','It makes logging in faster'],
+['What is the main benefit of a password manager?','It stores unique, strong passwords securely so you do not have to memorize each one','It makes passwords shorter','It reveals other people’s passwords','It turns off multi-factor authentication'],
+['What does multi-factor authentication (MFA) add to a login?','A second proof of identity beyond the password','Faster sign-in','More storage space','Removal of the need for a password'],
+['An email that appears to be from your bank says your account will be locked unless you click a link and confirm your password. What should you do?','Not click; go to the bank’s website or app directly, or call the number on your card','Click the link and log in quickly','Reply with your password','Forward it to your coworkers'],
+['Which is a common sign of a phishing message?','Urgent threats, a generic greeting, and a mismatched sender address or link','A message from a known colleague with no links','Plain text with no images','Being sent during business hours'],
+['You find a USB drive in the parking lot. What should you do?','Not plug it in, and give it to IT or security','Plug it in to find out who owns it','Plug it into a personal laptop only','Reformat it and keep it'],
+['What does a firewall do?','Monitors and controls network traffic based on security rules','Removes dust from the computer','Speeds up your internet connection','Backs up your files'],
+['Why should you install software updates promptly?','They often fix security flaws that attackers could exploit','They always remove advertisements','They make files smaller','They are required to browse the web'],
+['Which backup strategy best protects against ransomware or a failed drive?','Keep copies in more than one place, including one separate from your computer','Keep a single copy on the same computer','Back up once a year','Rely on the Recycle Bin'],
+['You are on public Wi-Fi at an airport. Which is the safest choice?','Avoid sensitive logins, or use a trusted VPN or your phone’s hotspot','Do your online banking, since many people use it','Turn off your screen lock','Share your files with everyone nearby'],
+['Ransomware is best described as:','Malware that locks or encrypts your files and demands payment','Software that boosts computer performance','A spam filter','A tool that clears the browser cache'],
+['A simple flashlight app asks for access to your contacts, microphone, and location. What should you do?','Deny the unnecessary permissions, or do not install the app','Allow everything','Allow everything after paying for the app','Ignore the request and keep using the app'],
+['A caller says they are from IT and asks for your password to “fix” your account. What should you do?','Refuse, end the call, and contact IT through a known official channel','Give it, since they are from IT','Give only half of the password','Ask them to email you instead'],
+['What is the safest way to dispose of a computer that held sensitive data?','Securely wipe or destroy the drive, or use an approved recycling program','Throw it in the trash','Delete the files and empty the Recycle Bin','Remove the keyboard']]],
+['Word Processing',[
+['You want headings to appear in an automatically updating table of contents. What should you use?','Built-in heading styles such as Heading 1 and Heading 2','Bold text in a larger font','Underlining','Centered text'],
+['What is the purpose of “Track Changes”?','It shows edits and lets others accept or reject them','It counts the words in the document','It locks the document so no one can edit it','It checks spelling'],
+['What is the most efficient way to keep formatting consistent across a long document?','Apply styles','Format each paragraph by hand','Use the space bar to indent text','Copy and paste paragraphs from the first page'],
+['What is the correct way to create a bulleted list?','Use the bulleted list command so the lines are a real list','Type hyphens and press the space bar repeatedly','Type asterisks and press Tab on each line','Insert a table with one column'],
+['You need to send a document that should be readable but not easily changed in layout. Which format is most appropriate?','.pdf','.txt','.html','.zip'],
+['Where do you place content that should repeat on every page, such as page numbers?','In the header or footer','In a footnote','In a comment','In a text box on the first page'],
+['What does Find and Replace help you do?','Change every occurrence of a word or phrase at once','Resize all images','Insert a table','Check that the printer is working'],
+['You typed “their” instead of “there,” and the spell checker did not flag it. Why?','It only confirms a word exists, so wrong-word mistakes need proofreading','The spell checker is broken','The spell checker only checks grammar','The dictionary is out of date'],
+['What does a page break do?','Starts the following content on a new page','Splits a word across two lines','Deletes the current page','Shrinks text to fit one page']]],
+['Spreadsheets',[
+['Which character must a formula begin with in a spreadsheet?','=','#','@','$'],
+['Which formula adds the values in cells B2 through B10?','=SUM(B2:B10)','=ADD(B2-B10)','=B2+B10','=TOTAL(B2,B10)'],
+['Which formula calculates the average of cells C1 through C5?','=AVERAGE(C1:C5)','=MEAN(C1+C5)','=AVG(C1-C5)','=SUM(C1:C5)/C5'],
+['In a formula, what does $A$1 mean compared with A1?','It is an absolute reference that does not change when copied','The value is in dollars','The cell contains text','The cell is hidden'],
+['You want to see only the rows where the Region column says “West.” Which feature should you use?','Filter','Merge cells','Spell check','Freeze panes'],
+['What does =IF(B2>=60,"Pass","Fail") return when B2 contains 45?','Fail','Pass','45','An error'],
+['You want the header row to stay visible while you scroll a long table. Which feature should you use?','Freeze panes','Wrap text','Merge cells','Data validation'],
+['Which chart type is best for showing how a value changes over time?','Line chart','Pie chart','Donut chart','Organization chart'],
+['A cell displays ##### instead of a number. What is the most likely cause?','The column is too narrow to display the value','Division by zero','The file is corrupted','A circular reference'],
+['Which function counts how many cells in a range contain numbers?','COUNT','SUM','LEN','ROUND'],
+['In a spreadsheet, what is a cell?','The box where a row and a column meet','An entire worksheet','A chart legend','A saved file']]],
+['Presentations',[
+['Which slide design is generally most effective for an audience?','Short key points with readable text and supporting visuals','Full paragraphs of text in a small font','Many animations on every slide','Dark text on a dark background'],
+['What is the Slide Master used for?','Setting layouts, fonts, and backgrounds that apply across all slides','Counting the slides','Recording audio','Printing handouts'],
+['You will present from a computer that may not have your presentation software. What is the safest approach?','Save a PDF backup and test the file on that computer ahead of time','Send the slides to the audience','Delete the images to reduce the file size','Convert all text to images'],
+['What is a good use of speaker notes?','Keeping reminders and talking points you can see while presenting','Showing extra text to the audience','Changing the slide size','Hiding slides from the audience'],
+['What is a slide transition?','The visual effect shown when moving from one slide to the next','A saved version of the deck','A type of chart','A speaker note']]],
+['Cloud and Collaboration',[
+['What is a main benefit of storing files in cloud storage?','You can reach your files from multiple devices and share them easily','Files can never be lost or deleted','It increases your computer’s RAM','It removes the need for passwords'],
+['You want a coworker to leave feedback without changing the text. Which sharing permission should you give?','Commenter','Owner','Editor','Anyone on the internet can edit'],
+['What does the sharing setting “Anyone with the link” mean?','Anyone who has the link can open the file, even if you did not add them individually','Only people in your organization can open the file','Only people you added by name can open the file','The file is deleted after one use'],
+['Two people edit the same cloud document at the same time. What typically happens?','Changes sync for both people, and version history records them','Only the first person can type','The file is duplicated every minute','The document is deleted'],
+['Where can you find earlier versions of a cloud document to undo an unwanted change?','Version history','Clipboard','Spell check','Page setup'],
+['What does “syncing” mean for a cloud folder on your computer?','Keeping the files on your computer and in the cloud matching','Deleting the local copy','Compressing the folder','Emailing the folder to yourself'],
+['A shared team folder is becoming disorganized. Which practice helps most?','Agree on a folder structure and naming convention','Let everyone name files however they like','Delete old files every week','Move everything to individual desktops'],
+['Before sharing a document with an outside client, what should you check?','That it has no confidential information and permissions are set appropriately','That the fonts are blue','That the file name is as long as possible','That it is the largest file in the folder'],
+['What is the safest way to give a coworker access to a cloud file?','Share it with their specific account and the lowest permission they need','Post the link publicly','Share your own password','Email them a copy of every file']]],
+['Troubleshooting',[
+['Your computer is running slowly. Which is a reasonable first step?','Close unused programs and restart','Buy a new computer','Reinstall the operating system','Delete system folders'],
+['One website will not load, but others work. What is a sensible first step?','Reload the page, try another browser, or check if the site is down for everyone','Replace your router','Reinstall the operating system','Factory reset your computer'],
+['There is no sound from your laptop. Which check is the most basic?','Check whether it is muted and which output device is selected','Replace the motherboard','Reinstall the operating system','Update the BIOS'],
+['Your Wi-Fi icon shows “connected,” but no pages load. Which step is most logical?','Restart the router and modem, and check whether other devices can connect','Buy a new laptop','Delete your browser','Change your email password'],
+['A program crashes repeatedly after an update. What is a good approach?','Note the error message, restart, check for further updates, and search for the exact error','Ignore it','Reinstall the operating system','Permanently turn off your antivirus'],
+['When you contact IT support, which description is most helpful?','What you were doing, the exact error message, and when it started','“It’s broken.”','“Fix my computer.”','Nothing; they will figure it out'],
+['A printer shows “offline” though it is powered on. What should you check first?','The cable or Wi-Fi connection, and that the correct printer is selected','Replace the ink','Reinstall the operating system','Print a larger file'],
+['The text on your screen is too small to read comfortably. Which settings can help?','Display scaling or zoom and accessibility settings','Mouse speed settings','BIOS updates','Disk cleanup'],
+['A pop-up says your computer is infected and tells you to call a phone number. What should you do?','Close the window without calling, and run your real security software if concerned','Call the number immediately','Enter your card details to remove the virus','Install whatever the pop-up offers'],
+['A laptop battery drains quickly. Which is a helpful step?','Lower the screen brightness, close background apps, and check battery usage settings','Set the brightness to maximum','Open more applications','Disable all updates forever']]],
+['AI and Digital Literacy',[
+['An AI chatbot gives you a statistic without a source. What is the best next step?','Verify it in a reliable source before relying on it','Trust it, since AI is accurate','Share it right away','Ask again until the answer matches your expectation'],
+['Which information should you avoid pasting into a public AI tool?','Confidential customer data, passwords, or personal ID numbers','A public news headline','A general question about spreadsheet formulas','A paragraph from your own published blog post'],
+['What does it mean when an AI tool “hallucinates”?','It produces confident-sounding information that is false or made up','It runs slowly','It shuts itself down','It translates text into another language'],
+['Which is a good use of an AI writing assistant at work?','Drafting or brainstorming, then reviewing and editing the result','Submitting its output as final without review','Entering clients’ Social Security numbers to personalize messages','Letting it make final decisions without human review'],
+['You see a shocking video of a public figure saying something outrageous. What is the best first step?','Check whether reputable outlets report it, and look for signs of manipulation','Share it quickly so others are aware','Assume it is real because it is on video','Comment angrily'],
+['Which best describes machine learning?','Computers learning patterns from data instead of following only hand-written rules','Programmers writing a separate rule for every possible situation','Storing data in a spreadsheet','Speeding up a processor'],
+['What is a prompt in a generative AI tool?','The instruction or question you give the AI','The AI’s final answer','A software update for the AI','A password for the AI account'],
+['Why can the same AI tool give different answers to the same question?','Its replies are generated from probabilities, so wording and randomness can change the result','Someone at the company writes each reply by hand','It looks up one fixed answer in a printed book','It is connected to your keyboard'],
+['What is the data used to teach an AI model called?','Training data','Output data','Backup data','Cache data'],
+['Which is an example of AI in everyday life?','A streaming service recommending shows based on what you watched','A calculator adding two numbers','A printer feeding paper','A keyboard typing a letter'],
+['Which is a known limitation of AI chatbots?','They can reflect biases in their training data','They always know today’s news','They never make mistakes with facts or math','They understand things exactly as humans do'],
+['Which best defines artificial intelligence (AI)?','Computer systems that perform tasks normally requiring human intelligence, such as learning or understanding language','Any computer that is connected to the internet','A program that only stores and sorts files','A robot with a human body'],
+['What is a large language model (LLM)?','An AI model trained on huge amounts of text to understand and generate language','A very large hard drive for storing documents','A search engine that only returns links','A programming language for building websites']]],
+['Basic Programming',[
+['What is an algorithm?','A step-by-step set of instructions for solving a problem','A type of computer virus','A programming language','A kind of hardware'],
+['What is a variable in programming?','A named place that stores a value','A syntax error','A kind of loop','A computer monitor'],
+['What does a loop do?','Repeats a block of code','Deletes a program','Stops the computer','Stores a password'],
+['What does an if statement do?','Runs code only when a condition is true','Repeats code forever','Saves a file','Renames a variable'],
+['What is a bug?','An error or flaw in a program','A fast program','A new feature','A type of data'],
+['What is finding and fixing errors in code called?','Debugging','Compiling','Formatting','Deploying'],
+['Which data type is best for storing the word “hello”?','String','Integer','Boolean','Float'],
+['In most languages, what does x = 5 do?','Assigns the value 5 to x','Checks whether x equals 5','Subtracts 5 from x','Prints x'],
+['Which of these is a programming language?','Python','JPEG','Wi-Fi','USB'],
+['What is a Boolean value?','True or false','A whole number','A line of text','A list of names']]],
+['Virtualization',[
+['What is virtualization?','Using software to create virtual versions of computers, storage, or networks on physical hardware','Connecting a computer to the internet','Making a computer’s screen larger','Deleting unused programs'],
+['What is a virtual machine (VM)?','A software-based computer that runs its own operating system inside another computer','A physical server with no operating system','A type of monitor','A backup tape'],
+['What software creates and manages virtual machines?','A hypervisor','A compiler','A firewall','A spreadsheet'],
+['In a virtualized setup, what is the “host”?','The physical computer that runs the virtual machines','The virtual machine itself','The internet provider','The user’s password'],
+['What is a major benefit of virtualization?','Running multiple operating systems or servers on one physical machine','It makes hardware unnecessary','It prevents all security threats','It makes the internet faster'],
+['What is a snapshot of a virtual machine?','A saved state you can return to later','A screenshot of the desktop only','A deleted virtual machine','A password reset'],
+['Why might you test suspicious software inside a virtual machine?','It is isolated from your main system, which limits potential damage','It guarantees the software is safe','It makes the software run faster','It hides your IP address'],
+['What does a virtual machine share with its host?','The host’s physical CPU, memory, and storage','Nothing; it uses its own separate hardware','Only the keyboard','Only the internet connection'],
+['How is virtualization commonly used in cloud computing?','Providing virtual servers that customers can rent on demand','Printing documents remotely','Cleaning viruses from laptops','Replacing all passwords with fingerprints'],
+['How does a container (such as Docker) differ from a virtual machine?','It is lighter weight and shares the host’s operating system kernel','It is a full separate computer with its own hardware','It is a type of hypervisor','It is a web browser']]]
+];
+const app=document.getElementById('app'),all=D.flatMap(s=>s[1]);
+const hs={},hsGet=t=>hs[t]||0,$=s=>document.querySelector(s);
+let active=false,Q=[],src=[],i=0,score=0,streak=0,best=0,right=0,missed=[],title='',btns=[],locked=false;
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function mode(a,b,f){const e=el('button','mode');e.append(el('b',0,a),el('span',0,b));e.onclick=f;return e}
+function menu(){
+  Q=[];active=false;$('#backBtn').hidden=true;app.replaceChildren(el('h1',0,'Computer skills practice'),el('p','sub',all.length+' questions. Answer choices are shuffled every round.'));
+  const m=el('div','modes');
+  m.append(mode('Quick round','50 random questions',()=>start(shuf(all).slice(0,50),'Quick round')),mode('All questions','All '+all.length+', in random order',()=>start(all,'All questions')));
+  const l=el('div','list');
+  D.forEach(s=>{const r=el('button','row');r.append(el('b',0,s[0]),el('span',0,s[1].length+' questions'+(hsGet(s[0])?' · best '+hsGet(s[0]):'')));r.onclick=()=>start(s[1],s[0]);l.append(r)});
+  const hp=el('p','sub','High scores: Quick round '+hsGet('Quick round')+', All questions '+hsGet('All questions')+'. Section bests are shown beside each section.');
+  hp.style.marginTop='14px';
+  const rb=el('button','mini','Reset high scores');
+  rb.onclick=()=>{if(confirm('Reset all high scores?')){Object.keys(hs).forEach(k=>delete hs[k]);menu()}};
+  app.append(m,hp,rb,el('h2',0,'Practice one section'),l);
+}
+function start(list,t){active=true;$('#backBtn').hidden=false;src=list;Q=shuf(list);title=t;i=0;score=0;streak=0;best=0;right=0;missed=[];show()}
+function show(){
+  locked=false;const q=Q[i],top=el('div','top'),bar=el('div','bar'),f=el('div');
+  top.append(el('span',0,title+': question '+(i+1)+' of '+Q.length),el('span',0,score+' points, streak '+streak));
+  f.style.width=(i/Q.length*100)+'%';bar.append(f);
+  const tl=el('div','tools'),conf=(t,f)=>{const b=el('button','mini',t);b.onclick=()=>{if(b.dataset.c)f();else{b.dataset.c=1;b.textContent='Tap again to confirm'}};tl.append(b)};
+  conf('Reset round',()=>start(src,title));
+  app.replaceChildren(top,tl,bar,el('h2','q',q[0]));
+  const fb=el('div','fb');
+  btns=shuf(q.slice(1)).map((o,n)=>{const b=el('button','opt',(n+1)+'. '+o);b.dataset.v=o;b.onclick=()=>pick(b,q,fb);app.append(b);return b});
+  app.append(fb);
+}
+function pick(b,q,fb){
+  if(locked)return;locked=true;
+  const ok=b.dataset.v===q[1];
+  btns.forEach(x=>{x.disabled=true;if(x.dataset.v===q[1])x.classList.add('ok')});
+  if(ok){streak++;best=Math.max(best,streak);right++;const p=10+2*Math.min(streak-1,5);score+=p;fb.className='fb ok';fb.textContent='Correct. +'+p+' points'}
+  else{streak=0;missed.push(q);b.classList.add('no');fb.className='fb no';fb.textContent='Not quite. The correct answer is highlighted.'}
+  const n=el('button','act',i+1<Q.length?'Next question':'See results');n.onclick=next;app.append(n);n.focus();
+}
+function next(){i++;i<Q.length?show():end()}
+function end(){
+  active=false;
+  let prev=0,nb=false;
+  if(title!=='Missed questions'){prev=hsGet(title);nb=score>prev;if(nb)hs[title]=score}
+  const p=Math.round(right/Q.length*100),lv=p>=90?'Advanced':p>=75?'Proficient':p>=60?'Basic':'Needs development';
+  app.replaceChildren(el('h1',0,'Round complete'),el('div','big',right+' of '+Q.length+' correct'),el('p','sub',p+'%: '+lv+'. '+score+' points, best streak '+best+'.'));
+  if(title!=='Missed questions')app.append(el('p','sub',nb?'New high score!':'High score: '+Math.max(prev,score)));
+  const a=(t,f,c)=>{const b=el('button','act'+(c?' alt':''),t);b.onclick=f;app.append(b)};
+  if(missed.length)a('Practice '+missed.length+' missed',()=>start(missed,'Missed questions'));
+  a('Play again',()=>start(src,title),1);a('Back to menu',menu,1);
+}
+document.addEventListener('keydown',e=>{
+  if(!Q.length)return;
+  if(!locked&&e.key>='1'&&e.key<='4'&&btns[e.key-1])btns[e.key-1].click();
+});
+$('#backBtn').addEventListener('click',()=>{
+  if(active&&!confirm('Return to the Computer Skills menu? Your current round will be lost.'))return;
+  menu();
+});
+$('#homeLink').addEventListener('click',e=>{
+  if(active&&!confirm('Leave this practice round? Your current round isn\u2019t saved and will be lost.'))e.preventDefault();
+});
+menu();
+addEventListener('pageshow',e=>{if(e.persisted)menu()});
+</script>
+</body>
+</html>
